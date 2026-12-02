@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" style="--accent:#2563eb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Penalty Estimator · Free Open-Source Calculator</title>
+<meta name="description" content="Breaking your mortgage? Estimate 3 months' interest vs the IRD penalty before you call the bank.">
+<meta property="og:title" content="Mortgage Penalty Estimator">
+<meta property="og:description" content="Breaking your mortgage? Estimate 3 months' interest vs the IRD penalty before you call the bank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/mortgage-penalty-estimator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/mortgage-penalty-estimator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/mortgage-penalty-estimator/assets/og.png">
+<meta name="theme-color" content="#2563eb">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#27 · Housing & Real Estate</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/mortgage-penalty-estimator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Mortgage Penalty Estimator</h1>
+    <p class="lead">Breaking your mortgage? Estimate 3 months' interest vs the IRD penalty before you call the bank.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Mortgage balance</span><input type="number" name="balance" value="470000" min="0" step="any"><small>What you still owe today</small></label>
+      <div class="row">
+        <label class="field"><span>Contract rate (%)</span><input type="number" name="rate" value="4.39" min="0" step="any"></label>
+        <label class="field"><span>Rate type</span><select name="type"><option value="fixed" selected>Fixed</option><option value="variable">Variable</option></select></label>
+      </div>
+      <label class="field"><span>Months left in term</span><input type="number" name="monthsLeft" value="30" min="0" max="120" step="1"></label>
+      <div class="row">
+        <label class="field"><span>Bank's posted rate for remaining term (%)</span><input type="number" name="postedComparison" value="4.99" min="0" step="any"></label>
+        <label class="field"><span>Discount you got at signing (%)</span><input type="number" name="discount" value="1.10" min="0" step="any"><small>Subtracted from the posted rate</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>Three months' interest</strong> is <code>balance x contract rate x 3 / 12</code>. It is the penalty on a variable-rate mortgage, and the minimum on a fixed one.</p>
+    <p><strong>Interest rate differential (IRD)</strong> is <code>balance x (contract rate - comparison rate) x months left / 12</code>. The comparison rate is the bank's posted rate for your remaining term, less the discount you got when you signed. A rate below the comparison gives zero IRD.</p>
+    <p>A fixed-rate penalty is the greater of the two. Example: 470,000 at 4.39% with 30 months left and a 3.89% comparison rate gives an IRD of <code>470,000 x 0.50% x 30 / 12 = 5,875</code>, which beats three months of 5,158.25.</p>
+    <p>Limits: banks calculate IRD in their own ways and some add fees, so this is an estimate. Ask your lender for the exact penalty in writing before you break the mortgage.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/mortgage-penalty-estimator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

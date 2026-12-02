@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Three months of interest and interest rate differential (IRD) side by side",
+    "Fixed rates pay the greater of the two, variable rates pay three months",
+    "Comparison rate built from the posted rate less your original discount",
+    "Floors IRD at zero when your rate is below the comparison rate",
+    "Runs in your browser with nothing sent anywhere"
+  ],
+  "how": "Three months' interest is `balance x contract rate x 3/12`. IRD is `balance x (contract rate - comparison rate) x months left / 12`, floored at zero, where the comparison rate is the posted rate less your original discount. A fixed-rate penalty is the greater of the two; a variable-rate penalty is three months of interest.",
+  "topics": ["mortgage", "prepayment-penalty", "canada", "personal-finance"]
+}
